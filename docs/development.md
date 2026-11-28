@@ -125,6 +125,12 @@ Validation checks Prisma configuration/schema without contacting the database. T
 
 Nest's framework/platform/testing packages use 12.6.3; config and CLI follow their independent 12.x release versions. The API remains CommonJS, using Node 24's `require(esm)` support as described in the [Nest 12 migration guide](https://docs.nestjs.com/migration-guide). Jest 30 requires Node 24.9+ and VM modules for Nest's ESM packages: both API test scripts enable `--experimental-vm-modules` automatically through a small Jest launcher. The resulting Node experimental warning is expected. No ESM application rewrite or test-runner migration is required.
 
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on pull requests and can be started manually from GitHub Actions. It uses the Node version in `.nvmrc`, installs from the root lockfile with `npm ci`, and runs formatting, lint, typechecks, unit tests, API HTTP tests, production builds, and Prisma validation. GitHub's Ubuntu runner supplies Chrome for the frontend tests.
+
+CI uses a placeholder `DATABASE_URL` only for schema validation; it needs no repository secrets, local `.env`, or running MySQL. Database connectivity and native builds are not included. New commits to a pull request cancel its older in-progress CI run. To enforce passing checks before merging, configure a GitHub branch protection rule or ruleset requiring `Quality checks`.
+
 ## Clean-start verification
 
 From a fresh checkout or isolated copy without `node_modules`, build output, or `.env`:
@@ -160,4 +166,4 @@ From a fresh checkout or isolated copy without `node_modules`, build output, or 
 
 `apps/mobile/src/app/core/` owns application-wide config/persistence. Feature-specific services stay inside their feature. `shared/` is for genuinely reusable presentation code, not a services catch-all. `entries/` and `ai/` remain documented future boundaries. Backend domain modules are added only with real functionality; there is no shared runtime contract package.
 
-Styling remains Ionic defaults and system fonts, with essential shell spacing/safe-area layout only. Deferred: product CRUD, authentication, rich text, onboarding, AI/RAG, synchronization, encryption/backup, theme/font foundations, final information architecture, PWA caching, deployment/CI, analytics, push/native notifications, domain schemas/migrations, Prisma client integration, and native projects/simulator verification.
+Styling remains Ionic defaults and system fonts, with essential shell spacing/safe-area layout only. Deferred: product CRUD, authentication, rich text, onboarding, AI/RAG, synchronization, encryption/backup, theme/font foundations, final information architecture, PWA caching, deployment, analytics, push/native notifications, domain schemas/migrations, Prisma client integration, and native projects/simulator verification.
