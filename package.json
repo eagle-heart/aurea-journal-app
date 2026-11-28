@@ -1,0 +1,33 @@
+{
+  "name": "aurea-journal",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/mobile",
+    "apps/api"
+  ],
+  "engines": {
+    "node": ">=24.15.0 <25",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev:mobile": "npm run start --workspace @aurea/mobile",
+    "build": "npm run build --workspace @aurea/mobile",
+    "lint": "npm run lint --workspace @aurea/mobile",
+    "typecheck": "npm run typecheck --workspace @aurea/mobile",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "angular-eslint": "^22.8.0",
+    "@angular-eslint/builder": "^22.8.0",
+    "@angular-eslint/eslint-plugin": "^22.8.0",
+    "@angular-eslint/eslint-plugin-template": "^22.8.0",
+    "@angular-eslint/schematics": "^22.8.0",
+    "@angular-eslint/template-parser": "^22.8.0",
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "globals": "^16.5.0",
+    "prettier": "^3.6.2",
+    "typescript-eslint": "^8.46.0"
+  }
+}

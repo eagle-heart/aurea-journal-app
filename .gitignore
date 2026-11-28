@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+.angular/
+.cache/
+.eslintcache
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+apps/mobile/.capacitor/
+apps/api/generated/
