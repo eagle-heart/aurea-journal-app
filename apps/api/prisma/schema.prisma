@@ -1,0 +1,4 @@
+// Domain models, client generation, and migrations wait for the first real model.
+datasource db {
+  provider = "mysql"
+}
