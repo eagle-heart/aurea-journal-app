@@ -11,3 +11,8 @@ coverage/
 *.log
 apps/mobile/.capacitor/
 apps/api/generated/
+apps/mobile/ios/App/Pods/
+apps/mobile/ios/App/build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
