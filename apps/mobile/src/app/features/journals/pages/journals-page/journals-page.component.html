@@ -1,0 +1,85 @@
+<ion-content [fullscreen]="true">
+  <section class="journals-page" aria-labelledby="journals-title">
+    <header class="journals-header">
+      <h1 class="aurea-heading-l" id="journals-title" i18n="@@journalsTitle">Journals</h1>
+      <a
+        routerLink="/journals/new"
+        class="add-journal"
+        aria-label="Create journal"
+        i18n-aria-label="@@createJournal"
+        >+</a
+      >
+    </header>
+    @if (journals.status() === 'loading') {
+      <p role="status" i18n="@@loadingJournals">Loading journals…</p>
+    } @else if (journals.status() === 'error') {
+      <div role="alert">
+        <p i18n="@@loadJournalsError">Could not load journals. Check local storage and retry.</p>
+        <button
+          aurea-button
+          variant="tertiary"
+          type="button"
+          (click)="journals.load()"
+          i18n="@@retry"
+        >
+          Retry
+        </button>
+      </div>
+    } @else if (!journals.hasJournals()) {
+      <div class="empty-state">
+        <h2 class="aurea-heading-m" i18n="@@journalsEmptyHeading">
+          You haven’t created any journals yet
+        </h2>
+        <img
+          src="assets/journals-empty.png"
+          alt="An open book with leaves and stars"
+          i18n-alt="@@journalsEmptyImageAlt"
+        />
+        <a aurea-button icon="edit" routerLink="/journals/new" class="create-first">
+          <span i18n="@@createFirstJournal">Create your first journal</span></a
+        >
+      </div>
+    } @else {
+      <ul class="journal-list">
+        @for (journal of journals.journals(); track journal.id) {
+          <li class="journal-card">
+            <aurea-card [title]="journal.name" [leftEmoji]="journal.emoji">
+              <button
+                aurea-card-action
+                class="menu-trigger"
+                type="button"
+                [attr.aria-label]="menuLabel(journal.name)"
+                [attr.aria-expanded]="openMenu() === journal.id"
+                [attr.aria-controls]="'journal-menu-' + journal.id"
+                (click)="toggleMenu(journal.id, $event)"
+              >
+                <span class="material-symbols-outlined" aria-hidden="true">more_vert</span>
+              </button>
+            </aurea-card>
+            @if (openMenu() === journal.id) {
+              <div
+                class="context-menu"
+                role="menu"
+                [id]="'journal-menu-' + journal.id"
+                [attr.aria-label]="menuLabel(journal.name)"
+              >
+                <a
+                  class="aurea-body-m-bold"
+                  role="menuitem"
+                  [routerLink]="['/journals', journal.id, 'edit']"
+                  (click)="closeMenu()"
+                  ><span class="material-symbols-outlined" aria-hidden="true">edit</span
+                  ><span i18n="@@editJournal">Edit</span></a
+                >
+                <button class="aurea-body-m-bold" role="menuitem" (click)="confirmDelete(journal)">
+                  <span class="material-symbols-outlined" aria-hidden="true">delete</span
+                  ><span i18n="@@deleteJournal">Delete</span>
+                </button>
+              </div>
+            }
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</ion-content>

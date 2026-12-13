@@ -17,6 +17,12 @@
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
+      "i18n": {
+        "sourceLocale": { "code": "en", "subPath": "" },
+        "locales": {
+          "es": { "translation": "src/locale/messages.es.xlf" }
+        }
+      },
       "architect": {
         "lint": {
           "builder": "@angular-eslint/builder:lint",
@@ -28,7 +34,7 @@
           "builder": "@angular/build:application",
           "options": {
             "browser": "src/main.ts",
-            "polyfills": ["zone.js"],
+            "polyfills": ["zone.js", "@angular/localize/init"],
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
@@ -52,6 +58,8 @@
           },
           "configurations": {
             "production": {
+              "serviceWorker": "ngsw-config.json",
+              "localize": true,
               "budgets": [
                 {
                   "type": "initial",
@@ -95,7 +103,7 @@
         "test": {
           "builder": "@angular/build:karma",
           "options": {
-            "polyfills": ["zone.js", "zone.js/testing"],
+            "polyfills": ["zone.js", "@angular/localize/init", "zone.js/testing"],
             "tsConfig": "tsconfig.spec.json",
             "inlineStyleLanguage": "scss",
             "assets": [
@@ -104,7 +112,7 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.scss"]
+            "styles": []
           }
         }
       }

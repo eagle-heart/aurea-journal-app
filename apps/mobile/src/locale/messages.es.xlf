@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en" target-language="es" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="navHomeUnavailable"><source>Home, not available in this milestone</source><target>Inicio, no disponible en este hito</target></trans-unit>
+      <trans-unit id="navJournals"><source>Journals</source><target>Diarios</target></trans-unit>
+      <trans-unit id="navCreateEntryUnavailable"><source>Create entry, not available in this milestone</source><target>Crear entrada, no disponible en este hito</target></trans-unit>
+      <trans-unit id="navAureaAIUnavailable"><source>Aurea AI, not available in this milestone</source><target>Aurea AI, no disponible en este hito</target></trans-unit>
+      <trans-unit id="navSettings"><source>Settings</source><target>Configuración</target></trans-unit>
+      <trans-unit id="settingsTitle"><source>Settings</source><target>Configuración</target></trans-unit>
+      <trans-unit id="settingsPlaceholder"><source>This is a starting point for the settings feature.</source><target>Esta es una pantalla inicial para la configuración.</target></trans-unit>
+      <trans-unit id="journalsTitle"><source>Journals</source><target>Diarios</target></trans-unit>
+      <trans-unit id="createJournal"><source>Create journal</source><target>Crear diario</target></trans-unit>
+      <trans-unit id="loadingJournals"><source>Loading journals…</source><target>Cargando diarios…</target></trans-unit>
+      <trans-unit id="loadJournalsError"><source>Could not load journals. Check local storage and retry.</source><target>No se pudieron cargar los diarios. Comprueba el almacenamiento local e inténtalo de nuevo.</target></trans-unit>
+      <trans-unit id="retry"><source>Retry</source><target>Reintentar</target></trans-unit>
+      <trans-unit id="journalsEmptyHeading"><source>You haven’t created any journals yet</source><target>Aún no has creado ningún diario</target></trans-unit>
+      <trans-unit id="journalsEmptyImageAlt"><source>An open book with leaves and stars</source><target>Un libro abierto con hojas y estrellas</target></trans-unit>
+      <trans-unit id="createFirstJournal"><source>Create your first journal</source><target>Crea tu primer diario</target></trans-unit>
+      <trans-unit id="editJournal"><source>Edit</source><target>Editar</target></trans-unit>
+      <trans-unit id="editJournalHeading"><source>Edit journal</source><target>Editar diario</target></trans-unit>
+      <trans-unit id="deleteJournal"><source>Delete</source><target>Eliminar</target></trans-unit>
+      <trans-unit id="deleteJournalConfirmAction"><source>Yes, delete</source><target>Sí, eliminar</target></trans-unit>
+      <trans-unit id="journalActions"><source>Actions for <x id="journalName" equiv-text="name"/></source><target>Acciones para <x id="journalName" equiv-text="name"/></target></trans-unit>
+      <trans-unit id="deleteJournalTitle"><source>Delete journal?</source><target>¿Eliminar diario?</target></trans-unit>
+      <trans-unit id="deleteJournalConfirmation"><source>“<x id="journalName" equiv-text="journal.name"/>” will be permanently deleted. This cannot be undone.</source><target>Se eliminará “<x id="journalName" equiv-text="journal.name"/>” de forma permanente. Esta acción no se puede deshacer.</target></trans-unit>
+      <trans-unit id="cancel"><source>Cancel</source><target>Cancelar</target></trans-unit>
+      <trans-unit id="deleteFailedTitle"><source>Could not delete journal</source><target>No se pudo eliminar el diario</target></trans-unit>
+      <trans-unit id="deleteFailedMessage"><source>Your journal is still saved. Please retry.</source><target>El diario sigue guardado. Inténtalo de nuevo.</target></trans-unit>
+      <trans-unit id="ok"><source>OK</source><target>Aceptar</target></trans-unit>
+      <trans-unit id="backToJournals"><source>Back to journals</source><target>Volver a los diarios</target></trans-unit>
+      <trans-unit id="createJournalTitle"><source>Create journal</source><target>Crear diario</target></trans-unit>
+      <trans-unit id="saveStatusSaved"><source>Saved</source><target>Guardado</target></trans-unit>
+      <trans-unit id="saveStatusSaving"><source>Saving…</source><target>Guardando…</target></trans-unit>
+      <trans-unit id="saveStatusDirty"><source>Unsaved changes</source><target>Cambios sin guardar</target></trans-unit>
+      <trans-unit id="saveStatusNotSaved"><source>Not saved</source><target>No se ha guardado</target></trans-unit>
+      <trans-unit id="loadingJournal"><source>Loading journal…</source><target>Cargando diario…</target></trans-unit>
+      <trans-unit id="loadJournalError"><source>Could not load this journal from local storage.</source><target>No se pudo cargar este diario desde el almacenamiento local.</target></trans-unit>
+      <trans-unit id="journalMissing"><source>This journal could not be found.</source><target>No se encontró este diario.</target></trans-unit>
+      <trans-unit id="backToJournalsText"><source>Back to journals</source><target>Volver a los diarios</target></trans-unit>
+      <trans-unit id="journalName"><source>Name</source><target>Nombre</target></trans-unit>
+      <trans-unit id="journalNamePlaceholder"><source>Enter your journal name</source><target>Escribe el nombre del diario</target></trans-unit>
+      <trans-unit id="journalEmoji"><source>Icon</source><target>Icono</target></trans-unit>
+      <trans-unit id="retrySave"><source>Retry save</source><target>Reintentar guardado</target></trans-unit>
+      <trans-unit id="nameTooLong"><source>Use <x id="max" equiv-text="JOURNAL_NAME_MAX_CODE_POINTS"/> characters or fewer.</source><target>Usa <x id="max" equiv-text="JOURNAL_NAME_MAX_CODE_POINTS"/> caracteres como máximo.</target></trans-unit>
+      <trans-unit id="nameSingleLine"><source>Enter a single line of text.</source><target>Escribe el texto en una sola línea.</target></trans-unit>
+      <trans-unit id="nameRequired"><source>Enter a journal name.</source><target>Escribe un nombre para el diario.</target></trans-unit>
+      <trans-unit id="createJournalFailed"><source>Could not create this journal. Your input is preserved; retry when ready.</source><target>No se pudo crear este diario. Se conservó el texto; vuelve a intentarlo cuando quieras.</target></trans-unit>
+      <trans-unit id="discardUnsavedConfirm"><source>Your changes are not saved. Stay on this page or discard them?</source><target>Los cambios no están guardados. ¿Quieres permanecer en esta página o descartarlos?</target></trans-unit>
+      <trans-unit id="unsavedChangesTitle"><source>Unsaved changes</source><target>Cambios sin guardar</target></trans-unit>
+      <trans-unit id="stayEditing"><source>Stay</source><target>Seguir editando</target></trans-unit>
+      <trans-unit id="discardChanges"><source>Discard</source><target>Descartar</target></trans-unit>
+      <trans-unit id="saveJournalFailed"><source>Could not save your changes. Your draft is preserved.</source><target>No se pudieron guardar los cambios. Se conservó el borrador.</target></trans-unit>
+      <trans-unit id="chooseJournalEmoji"><source>Choose journal emoji</source><target>Elegir emoji del diario</target></trans-unit>
+      <trans-unit id="tapToReplace"><source>Tap to replace</source><target>Toca para reemplazar</target></trans-unit>
+      <trans-unit id="suggestedEmoji"><source>Suggested emoji</source><target>Emojis sugeridos</target></trans-unit>
+      <trans-unit id="chooseEmojiTitle"><source>Choose an emoji</source><target>Elige un emoji</target></trans-unit>
+      <trans-unit id="closeEmojiPicker"><source>Close emoji picker</source><target>Cerrar selector de emojis</target></trans-unit>
+      <trans-unit id="close"><source>Close</source><target>Cerrar</target></trans-unit>
+      <trans-unit id="chooseEmoji"><source>Choose <x id="emoji" equiv-text="emoji"/></source><target>Elegir <x id="emoji" equiv-text="emoji"/></target></trans-unit>
+      <trans-unit id="emojiPickerLoadFailed"><source>Emoji data could not be loaded. Your selection is unchanged.</source><target>No se pudieron cargar los datos de emojis. Tu selección no ha cambiado.</target></trans-unit>
+      <trans-unit id="retryEmojiPicker"><source>Retry emoji loading</source><target>Reintentar la carga de emojis</target></trans-unit>
+      <trans-unit id="startupFailure"><source>Aurea Journal could not start. Local storage may be unavailable. Enable browser storage and reload. No temporary storage is used.</source><target>No se pudo iniciar Aurea Journal. Es posible que el almacenamiento local no esté disponible. Activa el almacenamiento del navegador y vuelve a cargar. No se usa almacenamiento temporal.</target></trans-unit>
+    </body>
+  </file>
+</xliff>

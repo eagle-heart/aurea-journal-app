@@ -1,0 +1,132 @@
+<ion-content [fullscreen]="true">
+  <section class="editor-page">
+    <header class="editor-header">
+      <a
+        routerLink="/journals"
+        class="back-button"
+        aria-label="Back to journals"
+        i18n-aria-label="@@backToJournals"
+        >‹</a
+      >
+      @if (isEdit) {
+        <h1 class="aurea-heading-l" i18n="@@editJournalHeading">Edit journal</h1>
+      } @else {
+        <h1 class="aurea-heading-l" i18n="@@createJournalTitle">Create journal</h1>
+      }
+      @if (isEdit) {
+        <span class="save-status aurea-body-m-bold" aria-live="polite">
+          @switch (saveStatus()) {
+            @case ('saved') {
+              <span i18n="@@saveStatusSaved">Saved</span>
+            }
+            @case ('saving') {
+              <aurea-spinner label="Saving…" i18n-label="@@saveStatusSaving" />
+            }
+            @case ('dirty') {
+              <aurea-spinner label="Saving…" i18n-label="@@saveStatusSaving" />
+            }
+            @case ('notSaved') {
+              <span i18n="@@saveStatusNotSaved">Not saved</span>
+            }
+          }
+        </span>
+      }
+    </header>
+    @if (loading()) {
+      <p role="status" i18n="@@loadingJournal">Loading journal…</p>
+    } @else if (loadFailure()) {
+      <p role="alert" i18n="@@loadJournalError">Could not load this journal from local storage.</p>
+      <button aurea-button variant="tertiary" type="button" (click)="loadJournal()" i18n="@@retry">
+        Retry
+      </button>
+    } @else if (missing()) {
+      <p role="alert" i18n="@@journalMissing">This journal could not be found.</p>
+      <a routerLink="/journals" i18n="@@backToJournalsText">Back to journals</a>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="create()" novalidate>
+        <div class="field">
+          <ion-label class="aurea-body-m" id="journal-name-label" i18n="@@journalName"
+            >Name</ion-label
+          >
+          <ion-input
+            aurea-input
+            id="journal-name"
+            formControlName="name"
+            placeholder="Enter your journal name"
+            i18n-placeholder="@@journalNamePlaceholder"
+            autocomplete="off"
+            aria-labelledby="journal-name-label"
+            [attr.aria-invalid]="nameInvalid"
+            aria-describedby="name-error"
+          ></ion-input>
+          @if (nameInvalid) {
+            <p class="field-error aurea-body-s" id="name-error" role="alert">{{ nameError }}</p>
+          }
+        </div>
+        <div class="field">
+          <ion-label class="aurea-body-m" i18n="@@journalEmoji">Icon</ion-label>
+          <app-emoji-picker
+            [value]="form.controls.emoji.value"
+            [locale]="locale"
+            (valueChange)="setEmoji($event)"
+          />
+        </div>
+        @if (!isEdit) {
+          <button
+            aurea-button
+            class="submit-button"
+            type="submit"
+            [disabled]="busy()"
+            i18n="@@createJournal"
+          >
+            Create journal
+          </button>
+        } @else if (saveStatus() === 'notSaved') {
+          <button
+            aurea-button
+            variant="tertiary"
+            type="button"
+            (click)="retrySave()"
+            i18n="@@retrySave"
+          >
+            Retry save
+          </button>
+        }
+        @if (error()) {
+          <p role="alert" class="field-error aurea-body-s">{{ error() }}</p>
+        }
+      </form>
+    }
+  </section>
+  <dialog
+    #pendingDialog
+    aria-labelledby="pending-changes-title"
+    (cancel)="cancelPendingNavigation($event)"
+  >
+    <h2 class="aurea-body-l-bold" id="pending-changes-title" i18n="@@unsavedChangesTitle">
+      Unsaved changes
+    </h2>
+    <p class="aurea-body-m" i18n="@@discardUnsavedConfirm">
+      Your changes are not saved. Stay to keep editing or discard them permanently.
+    </p>
+    <div class="pending-actions">
+      <button
+        aurea-button
+        variant="secondary"
+        type="button"
+        (click)="resolvePendingNavigation(false)"
+        i18n="@@stayEditing"
+      >
+        Stay
+      </button>
+      <button
+        aurea-button
+        type="button"
+        (click)="resolvePendingNavigation(true)"
+        i18n="@@discardChanges"
+      >
+        Discard
+      </button>
+    </div>
+  </dialog>
+</ion-content>

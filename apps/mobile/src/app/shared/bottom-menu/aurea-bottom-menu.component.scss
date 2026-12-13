@@ -1,0 +1,50 @@
+.bottom-navigation {
+  position: fixed;
+  z-index: 10;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  height: 64px;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 var(--aurea-space-4) max(0px, env(safe-area-inset-bottom));
+  background: var(--aurea-background);
+}
+
+.bottom-navigation a,
+.nav-placeholder {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  color: var(--aurea-text-primary);
+  text-decoration: none;
+  font:
+    24px/1 Manrope,
+    sans-serif;
+}
+
+.bottom-navigation .active {
+  color: var(--aurea-accent);
+}
+.bottom-navigation .create-tab {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--aurea-accent);
+  color: white;
+}
+.nav-placeholder {
+  cursor: default;
+}
+.bottom-navigation .material-symbols-outlined {
+  width: 24px;
+  height: 24px;
+}
+
+@media (max-width: 359px) {
+  .bottom-navigation {
+    padding-inline: var(--aurea-space-2);
+  }
+}

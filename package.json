@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "workspaces": [
+    "packages/domain",
     "apps/mobile",
     "apps/api"
   ],
@@ -11,17 +12,17 @@
     "npm": ">=10.0.0"
   },
   "scripts": {
-    "dev:mobile": "npm run start --workspace @aurea/mobile",
+    "dev:mobile": "npm run build --workspace @aurea/domain && npm run start --workspace @aurea/mobile",
     "dev:api": "npm run start:dev --workspace @aurea/api",
-    "build": "npm run build --workspaces",
-    "lint": "npm run lint --workspaces",
-    "typecheck": "npm run typecheck --workspaces",
-    "test": "npm run test --workspaces",
+    "build": "npm run build --workspace @aurea/domain && npm run build --workspace @aurea/mobile && npm run build --workspace @aurea/api",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run build --workspace @aurea/domain && npm run typecheck --workspaces --if-present",
+    "test": "npm run build --workspace @aurea/domain && npm run test --workspaces --if-present",
     "test:api:e2e": "npm run test:e2e --workspace @aurea/api",
     "db:validate": "npm run db:validate --workspace @aurea/api",
     "db:check": "npm run db:check --workspace @aurea/api",
     "cap:config": "npm run cap:config --workspace @aurea/mobile",
-    "cap:sync": "npm run cap:sync --workspace @aurea/mobile",
+    "cap:sync": "npm run build --workspace @aurea/domain && npm run cap:sync --workspace @aurea/mobile",
     "cap:open:ios": "npm run cap:open:ios --workspace @aurea/mobile",
     "format:check": "prettier --check ."
   },

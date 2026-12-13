@@ -1,0 +1,95 @@
+.emoji-selector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--aurea-space-3);
+  width: 100%;
+  padding: var(--aurea-space-6);
+  border-radius: var(--aurea-radius-md);
+  background: var(--aurea-surface);
+  box-sizing: border-box;
+}
+.selected-emoji {
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--aurea-accent);
+  color: white;
+  font: 32px/1 sans-serif;
+  cursor: pointer;
+}
+.picker-hint {
+  margin: 0;
+  color: var(--aurea-text-secondary);
+}
+.emoji-suggestions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--aurea-space-2);
+  width: 100%;
+}
+.emoji-suggestions button {
+  min-width: 40px;
+  min-height: 40px;
+  border: 1px solid var(--aurea-accent);
+  border-radius: var(--aurea-radius-md);
+  background: transparent;
+  color: var(--aurea-text-primary);
+  font-size: 22px;
+  cursor: pointer;
+}
+.emoji-suggestions button[aria-pressed='true'] {
+  border-width: 2px;
+  background: var(--aurea-background);
+}
+.emoji-modal-content {
+  --background: var(--aurea-background);
+}
+.modal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--aurea-space-3);
+  min-height: 80px;
+  padding: var(--aurea-space-6) max(var(--aurea-space-6), env(safe-area-inset-left));
+}
+.modal-heading h2 {
+  margin: 0;
+  color: var(--aurea-text-primary);
+}
+.close-picker {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 var(--aurea-space-2);
+  border: 0;
+  border-radius: var(--aurea-radius-full);
+  background: transparent;
+  color: var(--aurea-accent);
+  cursor: pointer;
+}
+.close-picker:focus-visible {
+  outline: 2px solid var(--aurea-accent);
+  outline-offset: 2px;
+}
+@media (max-width: 360px) {
+  .modal-heading {
+    padding-inline: var(--aurea-space-4);
+  }
+}
+emoji-picker {
+  display: block;
+  width: min(100%, 360px);
+  height: min(70vh, 480px);
+  margin: 0 auto;
+  border: 0;
+  --background: var(--aurea-surface);
+  --button-active-background: color-mix(in srgb, var(--aurea-accent) 20%, transparent);
+  --button-hover-background: color-mix(in srgb, var(--aurea-accent) 20%, transparent);
+  --indicator-color: var(--aurea-accent);
+}

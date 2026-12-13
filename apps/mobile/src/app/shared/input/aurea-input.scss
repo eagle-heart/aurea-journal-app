@@ -1,0 +1,10 @@
+ion-input.aurea-input {
+  --background: var(--aurea-surface);
+  --border-radius: var(--aurea-radius-md);
+  --highlight-height: 0px;
+  --color: var(--aurea-text-primary);
+  --placeholder-color: var(--aurea-text-secondary);
+  --padding-start: var(--aurea-space-5);
+  --padding-end: var(--aurea-space-5);
+  min-height: 52px;
+}

@@ -23,11 +23,11 @@ npm run dev:mobile
 npm run dev:api
 ```
 
-Frontend: `http://localhost:4200`. `/` redirects to the lazy `/journals` placeholder; `/settings` is the other placeholder. Unknown paths redirect to journals. Navigation supports browser history. The shell initializes IndexedDB, but never calls the API and works with Nest stopped.
+Frontend: `http://localhost:4200`. `/` redirects to `/journals`, which lists local journals or shows the empty state. Create at `/journals/new`; edit at `/journals/:journalId/edit`. Unknown paths redirect to journals. `/settings` remains available. Journal CRUD does not call the API and works with Nest stopped.
 
 API: `http://localhost:3000/api/health` returns `{"status":"ok"}`. This is process liveness, **not database readiness**. MySQL need not be installed or running. Shutdown hooks handle termination signals. No request-body or credential logging is configured.
 
-The equivalent app-directory commands are `npm start` in `apps/mobile` and `npm run start:dev` in `apps/api`. After building, `npm start --workspace @aurea/api` runs the compiled backend.
+The root `npm run dev:mobile` command builds the shared domain package before starting Angular. If starting the mobile workspace directly, first run `npm run build --workspace @aurea/domain`, then `npm start` in `apps/mobile`. The equivalent API command is `npm run start:dev` in `apps/api`. After building, `npm start --workspace @aurea/api` runs the compiled backend.
 
 ## Configuration boundaries
 
@@ -52,11 +52,17 @@ No direct native API integration is enabled. Packaged web assets do not have the
 
 ## Local persistence
 
-`core/persistence/local-database.ts` owns the single Dexie database `aurea-journal`, version 1, with one internal `metadata` table. The injectable initializer creates `createdAt` once in a transaction before Angular bootstrap completes. Failures reject initialization and display an accessible startup alert; no in-memory fallback claims success. Enable browser storage and reload after resolving a failure. Do not clear site data if it contains anything important.
+`core/persistence/local-database.ts` owns the single Dexie database `aurea-journal`, version 2, with `metadata` and `journals` tables. Version 2 is an additive migration; existing metadata keys/values are retained. The injectable initializer creates `createdAt` once in a transaction before Angular bootstrap completes. Failures reject initialization and display an accessible startup alert; no in-memory fallback claims success. Enable browser storage and reload after resolving a failure. Do not clear site data if it contains anything important.
 
 Inspect Application → IndexedDB in browser developer tools. Record the `createdAt` metadata, reload, and confirm it stays unchanged. Tests use fresh database names and fake IndexedDB, including reopening through a new owner and opening/write failure cases.
 
-This proves local initialization only: it is **not encryption, synchronization, backup, guaranteed durability, or protection against eviction**. No journals or entries are stored. Real-device/WKWebView persistence must be verified before valuable data is introduced. No service worker/PWA caching is included: no API dependency does not guarantee an offline browser reload.
+The production web build includes an Angular service worker that precaches the application shell, local fonts/assets, and English/Spanish emoji data. Offline reopening is supported only after one successful online installation/load and completion of asset caching; the first-ever visit cannot work offline. IndexedDB is not encryption, synchronization, backup, guaranteed durability, or protection against eviction. Browser storage can be cleared or evicted. Forced termination can lose unsaved editor changes; the app warns during ordinary navigation/reload but cannot guarantee an asynchronous final write. Cross-tab concurrent editing is not coordinated. Native/WKWebView durability remains unverified.
+
+The database record contract lives in the framework-independent `@aurea/domain` workspace package. Names are trimmed and limited to 1–80 Unicode code points; duplicate names are allowed. New journals start with 📓 and can use the bundled emoji picker and suggestions. Edit autosaves after a short debounce. Deletion is permanent and requires confirmation.
+
+Production output serves English at the site root and Spanish under `/es/`. Hosting must provide SPA deep-link fallback for both paths. Journal names are not translated. The bottom-bar Home and Discover destinations are intentionally unavailable in this milestone; Settings remains the existing route.
+
+Local fonts, design assets, and emoji data are served from the app origin; the picker does not use its default CDN data source. Third-party license notices are in `apps/mobile/public/licenses/`.
 
 ## Capacitor (configuration only)
 
@@ -105,21 +111,22 @@ Validation checks Prisma configuration/schema without contacting the database. T
 
 ## Commands and tests
 
-| Root command           | Purpose                                                         |
-| ---------------------- | --------------------------------------------------------------- |
-| `npm run dev:mobile`   | Browser frontend watcher                                        |
-| `npm run dev:api`      | Backend watcher                                                 |
-| `npm run build`        | Production web and API builds                                   |
-| `npm run lint`         | Both applications, including Angular templates                  |
-| `npm run typecheck`    | Angular development compile and strict API TypeScript check     |
-| `npm run format:check` | Repository Prettier check                                       |
-| `npm test`             | Non-watch ChromeHeadless frontend tests and Jest API unit tests |
-| `npm run test:api:e2e` | Supertest HTTP tests with no MySQL                              |
-| `npm run db:validate`  | Prisma config/schema check, no connection                       |
-| `npm run db:check`     | Explicit, read-only database connectivity check                 |
-| `npm run cap:config`   | Inspect resolved Capacitor configuration                        |
-| `npm run cap:sync`     | Build web assets and sync installed platforms (none yet)        |
-| `npm run cap:open:ios` | Open an iOS project once separately scaffolded                  |
+| Root command                            | Purpose                                                         |
+| --------------------------------------- | --------------------------------------------------------------- |
+| `npm run dev:mobile`                    | Browser frontend watcher                                        |
+| `npm run dev:api`                       | Backend watcher                                                 |
+| `npm run build`                         | Production web and API builds                                   |
+| `npm run lint`                          | Both applications, including Angular templates                  |
+| `npm run typecheck`                     | Angular development compile and strict API TypeScript check     |
+| `npm run format:check`                  | Repository Prettier check                                       |
+| `npm test`                              | Non-watch ChromeHeadless frontend tests and Jest API unit tests |
+| `npm run test:api:e2e`                  | Supertest HTTP tests with no MySQL                              |
+| `npm run e2e --workspace @aurea/mobile` | Playwright browser CRUD tests (install Chromium first)          |
+| `npm run db:validate`                   | Prisma config/schema check, no connection                       |
+| `npm run db:check`                      | Explicit, read-only database connectivity check                 |
+| `npm run cap:config`                    | Inspect resolved Capacitor configuration                        |
+| `npm run cap:sync`                      | Build web assets and sync installed platforms (none yet)        |
+| `npm run cap:open:ios`                  | Open an iOS project once separately scaffolded                  |
 
 `npm run test:watch --workspace @aurea/mobile` is optional interactive testing. Ordinary unit and HTTP tests use no external services. Do not add MySQL checks to their lifecycle.
 
@@ -127,7 +134,7 @@ Nest's framework/platform/testing packages use 12.6.3; config and CLI follow the
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on pull requests and can be started manually from GitHub Actions. It uses the Node version in `.nvmrc`, installs from the root lockfile with `npm ci`, and runs formatting, lint, typechecks, unit tests, API HTTP tests, production builds, and Prisma validation. GitHub's Ubuntu runner supplies Chrome for the frontend tests.
+`.github/workflows/ci.yml` runs on pull requests and can be started manually from GitHub Actions. It uses the Node version in `.nvmrc`, installs from the root lockfile with `npm ci`, and runs formatting, lint, typechecks, unit tests, API HTTP tests, production builds, Playwright CRUD E2E, and Prisma validation. The workflow installs Playwright Chromium; GitHub's Ubuntu runner supplies Chrome for Karma.
 
 CI uses a placeholder `DATABASE_URL` only for schema validation; it needs no repository secrets, local `.env`, or running MySQL. Database connectivity and native builds are not included. New commits to a pull request cancel its older in-progress CI run. To enforce passing checks before merging, configure a GitHub branch protection rule or ruleset requiring `Quality checks`.
 
@@ -137,12 +144,13 @@ From a fresh checkout or isolated copy without `node_modules`, build output, or 
 
 1. Select the pinned Node, run `npm ci`, and copy the API environment example above. No MySQL is required.
 2. Run lint, format check, typecheck, unit tests, API HTTP tests, build, and Prisma validation using the commands above.
-3. Confirm `apps/mobile/dist/mobile/browser/index.html` exists and `npm run cap:config` resolves that web directory.
+3. Confirm localized production entry points exist at `apps/mobile/dist/mobile/browser/index.html` and `apps/mobile/dist/mobile/browser/es/index.html`. The service-worker files should be present in both locale outputs.
 4. Start each server independently. Check both direct and proxied health URLs. Confirm direct `/journals`, `/settings`, `/`, and an unknown path, navigation links, and browser back/forward behavior.
-5. At an iPhone-sized viewport (e.g. 390×844), confirm navigation remains accessible and there is no horizontal overflow. Inspect the console for startup errors.
-6. Stop Nest. Reload and navigate the frontend; IndexedDB metadata should persist unchanged, with no API request required by the shell.
-7. Perform optional database and native checks separately once their prerequisites exist. Record skipped checks honestly.
-8. Inspect `git status`/diff for secrets, nested lockfiles, generated artifacts, and unintended features. Preserve the existing license.
+5. At 320px and iPhone-sized viewports (e.g. 390×844), confirm 40×40 minimum interactive targets, no horizontal overflow, keyboard/focus behavior, Spanish expansion, and a light appearance with a dark system preference.
+6. Stop Nest. Reload and navigate the frontend; IndexedDB metadata and journals should persist unchanged, with no API request required for Journal operations.
+7. Serve a production locale build, load it online, wait for service-worker installation, then disconnect the network and test reload/deep links, font/assets, the picker’s first open, and Journal CRUD. Do not count a dev-server reload as offline acceptance.
+8. Perform optional database and native checks separately once their prerequisites exist. Record skipped checks honestly.
+9. Inspect `git status`/diff for secrets, nested lockfiles, generated artifacts, and unintended features. Preserve the existing license.
 
 ### Troubleshooting and verification limits
 
@@ -151,7 +159,7 @@ From a fresh checkout or isolated copy without `node_modules`, build output, or 
 - Chrome not detected: set `CHROME_BIN` to your Chrome/Chromium executable and rerun tests.
 - MySQL client missing: install/configure the optional LTS formula and PATH above. API startup and ordinary tests must still work.
 - Only Command Line Tools selected: native verification is deferred until full Xcode is installed and selected.
-- The production web build currently has an initial bundle of about 603 KB (about 156 KB estimated transfer), above the existing 500 KB warning budget but below its 1 MB error limit. The warning is retained, not hidden by raising budgets.
+- The production web build currently exceeds the existing 500 KB initial-bundle warning threshold (observed at about 811 KB raw / 192 KB estimated transfer), while remaining below the 1 MB error threshold. The warning is retained, not hidden by raising budgets; further optimization is needed.
 - Dependency audit after the Nest 12 upgrade: runtime (`npm audit --omit=dev`) was clean. The development graph still reports advisories in Prisma's `effect` dependency and Jest's `glob`/`minimatch` dependencies. These tools process trusted local schemas/test files here; no untrusted schema or glob input is exposed. Recheck upstream updates before broader use. No force downgrade or configured peer override was applied to hide these findings.
 
 ### Implementation verification record — 2026-11-28
@@ -164,6 +172,6 @@ From a fresh checkout or isolated copy without `node_modules`, build output, or 
 
 ## Boundaries and deferred work
 
-`apps/mobile/src/app/core/` owns application-wide config/persistence. Feature-specific services stay inside their feature. `shared/` is for genuinely reusable presentation code, not a services catch-all. `entries/` and `ai/` remain documented future boundaries. Backend domain modules are added only with real functionality; there is no shared runtime contract package.
+`apps/mobile/src/app/core/` owns application-wide config/persistence. Feature-specific services stay inside their feature. `shared/` is for genuinely reusable presentation code, not a services catch-all. `entries/` and `ai/` remain documented future boundaries. The shared `@aurea/domain` package contains only framework-independent Journal contracts/validation; no backend feature or REST contract is added here.
 
-Styling remains Ionic defaults and system fonts, with essential shell spacing/safe-area layout only. Deferred: product CRUD, authentication, rich text, onboarding, AI/RAG, synchronization, encryption/backup, theme/font foundations, final information architecture, PWA caching, deployment, analytics, push/native notifications, domain schemas/migrations, Prisma client integration, and native projects/simulator verification.
+The Journal UI uses approved light-theme colors and locally bundled Manrope/Cormorant Garamond fonts, with no dark theme. Deferred: authentication, rich text, onboarding, AI/RAG, synchronization, encryption/backup, a theme selector, analytics, push/native notifications, Prisma Journal models/API, and native projects/simulator verification.

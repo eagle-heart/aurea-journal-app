@@ -1,6 +1,8 @@
 node_modules/
 dist/
 coverage/
+apps/mobile/test-results/
+apps/mobile/playwright-report/
 .angular/
 .cache/
 .eslintcache

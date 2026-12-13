@@ -1,3 +1,7 @@
+# Existing repository exclusions.
 docs/boilerplate-implementation-plan.md
 apps/mobile/public/favicon.ico
 .agents/
+
+# Upstream locale datasets are bundled verbatim to preserve the vendored data format.
+apps/mobile/public/emoji/*/data.json

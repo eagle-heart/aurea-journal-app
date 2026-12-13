@@ -53,6 +53,15 @@ jobs:
       - name: Build applications
         run: npm run build
 
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run frontend end-to-end tests
+        run: npm run e2e --workspace @aurea/mobile
+
+      - name: Run production offline end-to-end test
+        run: npm run e2e:offline --workspace @aurea/mobile
+
       - name: Validate Prisma schema
         run: npm run db:validate
         env:
