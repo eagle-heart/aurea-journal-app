@@ -19,18 +19,28 @@ test('reopens and first-opens the emoji picker offline after app-shell installat
       );
     }
   });
+  const prefetchedUrls = await page.evaluate(async () => {
+    const manifest: { assetGroups: { installMode: string; urls: string[] }[] } = await (
+      await fetch('/ngsw.json')
+    ).json();
+    return manifest.assetGroups
+      .filter((group) => group.installMode === 'prefetch')
+      .flatMap((group) => group.urls);
+  });
+  expect(prefetchedUrls).toContain('/emoji/en/data.json');
+  // An active worker and one cached asset do not mean prefetch installation has finished.
   await expect
-    .poll(() =>
-      page.evaluate(async () => {
-        const names = await caches.keys();
-        for (const name of names) {
-          const cache = await caches.open(name);
-          if (await cache.match('/emoji/en/data.json')) return true;
-        }
-        return false;
-      }),
+    .poll(
+      () =>
+        page.evaluate(async (urls) => {
+          const missing = await Promise.all(
+            urls.map(async (url) => ((await caches.match(url)) ? null : url)),
+          );
+          return missing.filter((url) => url !== null);
+        }, prefetchedUrls),
+      { timeout: 20_000, message: 'All prefetched app-shell and local assets must be cached' },
     )
-    .toBe(true);
+    .toEqual([]);
   await page.context().setOffline(true);
   await page.goto('/journals/new');
   await expect(page.getByRole('heading', { name: 'Create journal' })).toBeVisible();
