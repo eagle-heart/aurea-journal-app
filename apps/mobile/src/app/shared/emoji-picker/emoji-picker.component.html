@@ -1,0 +1,68 @@
+<div class="emoji-selector">
+  <button
+    class="selected-emoji"
+    type="button"
+    aria-label="Choose journal emoji"
+    i18n-aria-label="@@chooseJournalEmoji"
+    (click)="open()"
+  >
+    {{ value }}
+  </button>
+  <p class="picker-hint aurea-body-s" i18n="@@tapToReplace">Tap to replace</p>
+  <div class="emoji-suggestions" aria-label="Suggested emoji" i18n-aria-label="@@suggestedEmoji">
+    @for (emoji of suggestions; track emoji) {
+      <button
+        type="button"
+        [attr.aria-label]="suggestionLabel(emoji)"
+        [attr.aria-pressed]="value === emoji"
+        (click)="select(emoji)"
+      >
+        {{ emoji }}
+      </button>
+    }
+  </div>
+</div>
+<ion-modal
+  [isOpen]="isOpen"
+  (didPresent)="configurePicker()"
+  (didDismiss)="close()"
+  aria-label="Choose an emoji"
+  i18n-aria-label="@@chooseEmojiTitle"
+>
+  <ng-template>
+    <ion-content class="emoji-modal-content">
+      <div class="modal-heading">
+        <h2 class="aurea-heading-l" i18n="@@chooseEmojiTitle">Choose an emoji</h2>
+        <button
+          class="close-picker aurea-body-m-bold"
+          type="button"
+          aria-label="Close emoji picker"
+          i18n-aria-label="@@closeEmojiPicker"
+          (click)="close()"
+        >
+          <span i18n="@@close">Close</span>
+        </button>
+      </div>
+      @if (pickerFailed()) {
+        <p role="alert" i18n="@@emojiPickerLoadFailed">
+          Emoji data could not be loaded. Your selection is unchanged.
+        </p>
+        <ion-button type="button" (click)="retryPicker()" i18n="@@retryEmojiPicker"
+          >Retry emoji loading</ion-button
+        >
+      }
+      <div #pickerHost>
+        @if (pickerEnabled()) {
+          <emoji-picker
+            #picker
+            class="light"
+            [attr.locale]="locale"
+            [attr.data-source]="'emoji/' + locale + '/data.json'"
+            [i18n]="pickerI18n"
+            (emoji-click)="onEmojiClick($event)"
+          ></emoji-picker>
+        }
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>

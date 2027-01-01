@@ -1,0 +1,72 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--aurea-spinner-size, 24px);
+  height: var(--aurea-spinner-size, 24px);
+  color: var(--aurea-accent);
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.orbit {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: orbit 1.4s linear infinite;
+}
+
+.petal {
+  position: absolute;
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: currentColor;
+
+  &:nth-child(1) {
+    top: 0;
+    left: 35%;
+  }
+
+  &:nth-child(2) {
+    top: 35%;
+    right: 0;
+    opacity: 0.75;
+  }
+
+  &:nth-child(3) {
+    bottom: 0;
+    left: 35%;
+    opacity: 0.5;
+  }
+
+  &:nth-child(4) {
+    top: 35%;
+    left: 0;
+    opacity: 0.25;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit {
+    animation: none;
+  }
+}

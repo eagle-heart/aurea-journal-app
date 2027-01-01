@@ -1,0 +1,11 @@
+:host {
+  display: block;
+  min-height: 100%;
+}
+
+.app-view {
+  position: absolute;
+  inset: 0 0 64px;
+  z-index: 0;
+  overflow: hidden;
+}

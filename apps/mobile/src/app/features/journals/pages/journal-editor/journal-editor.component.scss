@@ -1,0 +1,83 @@
+ion-content {
+  --padding-bottom: 88px;
+}
+.editor-page {
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: var(--aurea-space-6) max(var(--aurea-space-6), env(safe-area-inset-left));
+  background: var(--aurea-background);
+  color: var(--aurea-text-primary);
+}
+.editor-header {
+  display: flex;
+  align-items: center;
+  min-height: 80px;
+  gap: var(--aurea-space-2);
+  margin-bottom: var(--aurea-space-4);
+}
+h1 {
+  margin: 0;
+  flex: 1;
+}
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  color: var(--aurea-accent);
+  font-size: 38px;
+  text-decoration: none;
+}
+.save-status {
+  color: var(--aurea-accent);
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+ion-label {
+  color: var(--aurea-text-primary);
+}
+.submit-button {
+  margin: 28px 0 0;
+}
+.field-error {
+  color: #9f334d;
+  margin: 0;
+}
+dialog {
+  width: min(345px, calc(100vw - 48px));
+  padding: var(--aurea-space-4);
+  border: 0;
+  border-radius: var(--aurea-radius-md);
+  background: var(--aurea-surface);
+  color: var(--aurea-text-primary);
+  box-shadow: var(--aurea-shadow-overlay);
+}
+dialog::backdrop {
+  background: #3b2f2a66;
+}
+dialog h2 {
+  margin: 0 0 var(--aurea-space-3);
+}
+dialog p {
+  margin: 0 0 20px;
+}
+.pending-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--aurea-space-3);
+}
+@media (max-width: 360px) {
+  .editor-page {
+    padding-inline: var(--aurea-space-4);
+  }
+}

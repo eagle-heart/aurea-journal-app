@@ -1,0 +1,19 @@
+@if (leftEmoji() || leftIcon()) {
+  <span class="leading-icon" [class.leading-emoji]="!!leftEmoji()" aria-hidden="true">
+    @if (leftEmoji()) {
+      {{ leftEmoji() }}
+    } @else {
+      <span class="material-symbols-outlined">{{ leftIcon() }}</span>
+    }
+  </span>
+}
+<div class="content">
+  <p class="title aurea-heading-s">{{ title() }}</p>
+  @if (subtitle()) {
+    <p class="subtitle aurea-body-xs">{{ subtitle() }}</p>
+  }
+</div>
+@if (rightIcon()) {
+  <span class="trailing-icon material-symbols-outlined" aria-hidden="true">{{ rightIcon() }}</span>
+}
+<ng-content select="[aurea-card-action]" />

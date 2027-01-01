@@ -1,11 +1,29 @@
-/* You can add global styles to this file, and also import other style files */
+@use 'theme/tokens';
+@use 'theme/fonts';
+@use 'theme/typography';
+@use 'app/shared/input/aurea-input';
+@use 'material-symbols/outlined.css';
+
+.material-symbols-outlined {
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+}
+
 html,
 body {
   min-width: 320px;
   min-height: 100%;
   margin: 0;
+  background: var(--aurea-background);
 }
 
 body {
-  font-family: var(--ion-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  @extend .aurea-body-m;
+}
+
+ion-content {
+  --background: var(--aurea-background);
 }

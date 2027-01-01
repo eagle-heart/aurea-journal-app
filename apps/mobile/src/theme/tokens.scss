@@ -1,0 +1,23 @@
+:root {
+  color-scheme: light;
+  --aurea-background: #f6f1eb;
+  --aurea-surface: #fff9f5;
+  --aurea-text-primary: #3b2f2a;
+  --aurea-text-secondary: #7a675e;
+  --aurea-accent: #d88fa7;
+  --aurea-space-1: 4px;
+  --aurea-space-2: 8px;
+  --aurea-space-3: 12px;
+  --aurea-space-4: 16px;
+  --aurea-space-5: 24px;
+  --aurea-space-6: 40px;
+  --aurea-space-7: 56px;
+  --aurea-space-8: 72px;
+  --aurea-radius-md: 14px;
+  --aurea-radius-full: 100px;
+  --aurea-shadow-overlay: 0 12px 40px #3b2f2a33;
+  --ion-background-color: var(--aurea-background);
+  --ion-text-color: var(--aurea-text-primary);
+  --ion-font-family: 'Manrope', sans-serif;
+  --ion-color-primary: var(--aurea-accent);
+}

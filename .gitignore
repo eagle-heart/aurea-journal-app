@@ -1,6 +1,8 @@
 node_modules/
 dist/
 coverage/
+apps/mobile/test-results/
+apps/mobile/playwright-report/
 .angular/
 .cache/
 .eslintcache
@@ -16,3 +18,7 @@ apps/mobile/ios/App/build/
 DerivedData/
 *.xcuserstate
 xcuserdata/
+
+# Editor-specific skill aliases (canonical skills live in .agents/skills/)
+/apps/api/.claude/skills/
+/apps/api/.windsurf/skills/

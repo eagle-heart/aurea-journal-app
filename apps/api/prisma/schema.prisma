@@ -1,4 +1,21 @@
-// Domain models, client generation, and migrations wait for the first real model.
+generator client {
+  provider            = "prisma-client"
+  output              = "../generated/prisma"
+  moduleFormat        = "cjs"
+  importFileExtension = ""
+}
+
 datasource db {
   provider = "mysql"
+}
+
+model Journal {
+  id        String   @id @db.Char(36)
+  name      String   @db.VarChar(80)
+  emoji     String   @db.VarChar(64)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+
+  @@index([createdAt(sort: Desc), id(sort: Asc)], map: "journals_created_at_id_idx")
+  @@map("journals")
 }

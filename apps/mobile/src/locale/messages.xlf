@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="navHomeUnavailable" datatype="html">
+        <source>Home, not available in this milestone</source>
+      </trans-unit>
+      <trans-unit id="navJournals" datatype="html">
+        <source>Journals</source>
+      </trans-unit>
+      <trans-unit id="navCreateEntryUnavailable" datatype="html">
+        <source>Create entry, not available in this milestone</source>
+      </trans-unit>
+      <trans-unit id="navAureaAIUnavailable" datatype="html">
+        <source>Aurea AI, not available in this milestone</source>
+      </trans-unit>
+      <trans-unit id="navSettings" datatype="html">
+        <source>Settings</source>
+      </trans-unit>
+      <trans-unit id="settingsTitle" datatype="html">
+        <source>Settings</source>
+      </trans-unit>
+      <trans-unit id="settingsPlaceholder" datatype="html">
+        <source>This is a starting point for the settings feature.</source>
+      </trans-unit>
+      <trans-unit id="journalsTitle" datatype="html">
+        <source>Journals</source>
+      </trans-unit>
+      <trans-unit id="createJournal" datatype="html">
+        <source>Create journal</source>
+      </trans-unit>
+      <trans-unit id="loadingJournals" datatype="html">
+        <source>Loading journals…</source>
+      </trans-unit>
+      <trans-unit id="loadJournalsError" datatype="html">
+        <source>Could not load journals. Check local storage and retry.</source>
+      </trans-unit>
+      <trans-unit id="retry" datatype="html">
+        <source>Retry</source>
+      </trans-unit>
+      <trans-unit id="journalsEmptyHeading" datatype="html">
+        <source>You haven’t created any journals yet</source>
+      </trans-unit>
+      <trans-unit id="journalsEmptyImageAlt" datatype="html">
+        <source>An open book with leaves and stars</source>
+      </trans-unit>
+      <trans-unit id="createFirstJournal" datatype="html">
+        <source>Create your first journal</source>
+      </trans-unit>
+      <trans-unit id="editJournal" datatype="html">
+        <source>Edit</source>
+      </trans-unit>
+      <trans-unit id="editJournalHeading" datatype="html">
+        <source>Edit journal</source>
+      </trans-unit>
+      <trans-unit id="deleteJournal" datatype="html">
+        <source>Delete</source>
+      </trans-unit>
+      <trans-unit id="deleteJournalConfirmAction" datatype="html">
+        <source>Yes, delete</source>
+      </trans-unit>
+      <trans-unit id="journalActions" datatype="html">
+        <source>Actions for <x id="journalName" equiv-text="name" />
+        </source>
+      </trans-unit>
+      <trans-unit id="deleteJournalTitle" datatype="html">
+        <source>Delete journal?</source>
+      </trans-unit>
+      <trans-unit id="deleteJournalConfirmation" datatype="html">
+        <source>“<x id="journalName" equiv-text="journal.name" />” will be permanently deleted. This cannot be undone.</source>
+      </trans-unit>
+      <trans-unit id="cancel" datatype="html">
+        <source>Cancel</source>
+      </trans-unit>
+      <trans-unit id="deleteFailedTitle" datatype="html">
+        <source>Could not delete journal</source>
+      </trans-unit>
+      <trans-unit id="deleteFailedMessage" datatype="html">
+        <source>Your journal is still saved. Please retry.</source>
+      </trans-unit>
+      <trans-unit id="ok" datatype="html">
+        <source>OK</source>
+      </trans-unit>
+      <trans-unit id="backToJournals" datatype="html">
+        <source>Back to journals</source>
+      </trans-unit>
+      <trans-unit id="createJournalTitle" datatype="html">
+        <source>Create journal</source>
+      </trans-unit>
+      <trans-unit id="saveStatusSaved" datatype="html">
+        <source>Saved</source>
+      </trans-unit>
+      <trans-unit id="saveStatusSaving" datatype="html">
+        <source>Saving…</source>
+      </trans-unit>
+      <trans-unit id="saveStatusDirty" datatype="html">
+        <source>Unsaved changes</source>
+      </trans-unit>
+      <trans-unit id="saveStatusNotSaved" datatype="html">
+        <source>Not saved</source>
+      </trans-unit>
+      <trans-unit id="loadingJournal" datatype="html">
+        <source>Loading journal…</source>
+      </trans-unit>
+      <trans-unit id="loadJournalError" datatype="html">
+        <source>Could not load this journal from local storage.</source>
+      </trans-unit>
+      <trans-unit id="journalMissing" datatype="html">
+        <source>This journal could not be found.</source>
+      </trans-unit>
+      <trans-unit id="backToJournalsText" datatype="html">
+        <source>Back to journals</source>
+      </trans-unit>
+      <trans-unit id="journalName" datatype="html">
+        <source>Name</source>
+      </trans-unit>
+      <trans-unit id="journalNamePlaceholder" datatype="html">
+        <source>Enter your journal name</source>
+      </trans-unit>
+      <trans-unit id="journalEmoji" datatype="html">
+        <source>Icon</source>
+      </trans-unit>
+      <trans-unit id="retrySave" datatype="html">
+        <source>Retry save</source>
+      </trans-unit>
+      <trans-unit id="nameTooLong" datatype="html">
+        <source>Use <x id="max" equiv-text="JOURNAL_NAME_MAX_CODE_POINTS" /> characters or fewer.</source>
+      </trans-unit>
+      <trans-unit id="nameSingleLine" datatype="html">
+        <source>Enter a single line of text.</source>
+      </trans-unit>
+      <trans-unit id="nameRequired" datatype="html">
+        <source>Enter a journal name.</source>
+      </trans-unit>
+      <trans-unit id="createJournalFailed" datatype="html">
+        <source>Could not create this journal. Your input is preserved; retry when ready.</source>
+      </trans-unit>
+      <trans-unit id="discardUnsavedConfirm" datatype="html">
+        <source>Your changes are not saved. Stay on this page or discard them?</source>
+      </trans-unit>
+      <trans-unit id="unsavedChangesTitle" datatype="html">
+        <source>Unsaved changes</source>
+      </trans-unit>
+      <trans-unit id="stayEditing" datatype="html">
+        <source>Stay</source>
+      </trans-unit>
+      <trans-unit id="discardChanges" datatype="html">
+        <source>Discard</source>
+      </trans-unit>
+      <trans-unit id="saveJournalFailed" datatype="html">
+        <source>Could not save your changes. Your draft is preserved.</source>
+      </trans-unit>
+      <trans-unit id="chooseJournalEmoji" datatype="html">
+        <source>Choose journal emoji</source>
+      </trans-unit>
+      <trans-unit id="tapToReplace" datatype="html">
+        <source>Tap to replace</source>
+      </trans-unit>
+      <trans-unit id="suggestedEmoji" datatype="html">
+        <source>Suggested emoji</source>
+      </trans-unit>
+      <trans-unit id="chooseEmojiTitle" datatype="html">
+        <source>Choose an emoji</source>
+      </trans-unit>
+      <trans-unit id="closeEmojiPicker" datatype="html">
+        <source>Close emoji picker</source>
+      </trans-unit>
+      <trans-unit id="close" datatype="html">
+        <source>Close</source>
+      </trans-unit>
+      <trans-unit id="chooseEmoji" datatype="html">
+        <source>Choose <x id="emoji" equiv-text="emoji" />
+        </source>
+      </trans-unit>
+      <trans-unit id="emojiPickerLoadFailed" datatype="html">
+        <source>Emoji data could not be loaded. Your selection is unchanged.</source>
+      </trans-unit>
+      <trans-unit id="retryEmojiPicker" datatype="html">
+        <source>Retry emoji loading</source>
+      </trans-unit>
+      <trans-unit id="startupFailure" datatype="html">
+        <source>Aurea Journal could not start. Local storage may be unavailable. Enable browser storage and reload. No temporary storage is used.</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

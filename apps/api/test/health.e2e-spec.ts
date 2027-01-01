@@ -3,13 +3,14 @@ import { Test } from "@nestjs/testing";
 import request from "supertest";
 import { AppModule } from "../src/app.module";
 import { setupApplication } from "../src/setup";
+import { validateEnvironment } from "../src/config/environment";
 
 describe("HTTP liveness (no database)", () => {
   let app: INestApplication;
 
   beforeAll(async () => {
     const module = await Test.createTestingModule({
-      imports: [AppModule],
+      imports: [AppModule.register(validateEnvironment({ NODE_ENV: "test" }))],
     }).compile();
     app = module.createNestApplication();
     setupApplication(app);

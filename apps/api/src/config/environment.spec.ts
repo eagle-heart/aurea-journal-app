@@ -6,6 +6,7 @@ describe("environment validation", () => {
       HOST: "localhost",
       PORT: 3000,
       NODE_ENV: "development",
+      ENABLE_JOURNAL_CRUD: false,
     });
   });
 
@@ -20,6 +21,7 @@ describe("environment validation", () => {
       HOST: "127.0.0.1",
       PORT: 3100,
       NODE_ENV: "test",
+      ENABLE_JOURNAL_CRUD: false,
     });
   });
 

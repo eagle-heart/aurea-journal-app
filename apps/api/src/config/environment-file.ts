@@ -1,4 +1,7 @@
-import { resolve } from "node:path";
+import { join, resolve } from "node:path";
 
-// Both src/config (ts-node) and dist/config (compiled) resolve to apps/api/.env.
-export const environmentFile = resolve(__dirname, "../../.env");
+// Compilation preserves src/config beneath dist; source execution has no dist.
+const apiRoot = __dirname.endsWith(join("dist", "src", "config"))
+  ? "../../.."
+  : "../..";
+export const environmentFile = resolve(__dirname, apiRoot, ".env");

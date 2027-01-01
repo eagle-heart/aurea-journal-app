@@ -1,0 +1,117 @@
+.journals-page {
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: var(--aurea-space-6) max(var(--aurea-space-6), env(safe-area-inset-left));
+  background: var(--aurea-background);
+  color: var(--aurea-text-primary);
+}
+.journals-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 80px;
+}
+h1 {
+  margin: 0;
+}
+.add-journal {
+  display: inline-flex;
+  width: 56px;
+  height: 56px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--aurea-accent);
+  color: white;
+  text-decoration: none;
+  font:
+    300 42px/1 Manrope,
+    sans-serif;
+}
+.journal-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--aurea-space-4);
+  margin: 34px 0;
+  padding: 0;
+  list-style: none;
+}
+.journal-card {
+  position: relative;
+}
+.menu-trigger {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--aurea-text-primary);
+  font-size: 28px;
+  cursor: pointer;
+}
+.menu-trigger:focus-visible {
+  outline: 2px solid var(--aurea-accent);
+  outline-offset: 2px;
+}
+.context-menu {
+  position: absolute;
+  z-index: 2;
+  top: 70px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  width: 140px;
+  padding: var(--aurea-space-2) var(--aurea-space-4);
+  border: 1px solid var(--aurea-accent);
+  border-radius: var(--aurea-radius-md);
+  background: var(--aurea-surface);
+  box-sizing: border-box;
+}
+.context-menu a,
+.context-menu button {
+  display: flex;
+  align-items: center;
+  gap: var(--aurea-space-4);
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--aurea-accent);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.context-menu .material-symbols-outlined {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  font-variation-settings: 'opsz' 20;
+}
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: var(--aurea-space-6);
+  text-align: center;
+}
+.empty-state h2 {
+  max-width: 340px;
+  min-height: 55px;
+  margin: 0;
+}
+.empty-state img {
+  width: min(294px, 85vw);
+  height: 294px;
+  object-fit: contain;
+}
+.create-first {
+  width: min(293px, 100%);
+}
+@media (max-width: 360px) {
+  .journals-page {
+    padding-inline: var(--aurea-space-4);
+  }
+}

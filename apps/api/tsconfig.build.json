@@ -1,6 +1,6 @@
 {
   "extends": "./tsconfig.json",
-  "compilerOptions": { "rootDir": "./src", "types": ["node"] },
-  "include": ["src/**/*.ts"],
+  "compilerOptions": { "rootDir": ".", "types": ["node"] },
+  "include": ["src/**/*.ts", "generated/prisma/**/*.ts"],
   "exclude": ["**/*.spec.ts", "test", "dist", "node_modules"]
 }
