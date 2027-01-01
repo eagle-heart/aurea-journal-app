@@ -61,10 +61,13 @@ test('edits with autosave and confirms permanent deletion', async ({ page }) => 
   await page.getByRole('button', { name: 'Actions for Final name' }).click();
   await page.getByRole('menuitem', { name: 'Delete' }).click();
   await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+  // Ionic removes the cancelled alert only after its dismissal animation finishes.
+  await expect(page.locator('ion-alert')).toHaveCount(0);
   await expect(page.getByText('Final name', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Actions for Final name' }).click();
   await page.getByRole('menuitem', { name: 'Delete' }).click();
   await page.getByRole('button', { name: 'Yes, delete', exact: true }).click();
+  await expect(page.locator('ion-alert')).toHaveCount(0);
   await expect(page.getByText('You haven’t created any journals yet')).toBeVisible();
 });
 
