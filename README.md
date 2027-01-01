@@ -1,6 +1,6 @@
 # Aurea Journal
 
-Aurea Journal is a private npm-workspaces monorepo: an Angular/Ionic frontend with offline-capable local Journal management, a Nest liveness API, and Prisma/MySQL tooling. Journal CRUD runs entirely in the browser using IndexedDB; the API is not required for it.
+Aurea Journal is a private npm-workspaces monorepo: an Angular/Ionic frontend with offline-capable local Journal management and a Nest/Prisma/MySQL backend. Browser Journal CRUD runs entirely in IndexedDB; the API is not required for it. A separate local development/test-only [Journal REST API](docs/journal-api.md) supports MySQL persistence; authentication and synchronization are not implemented.
 
 ## Requirements
 
@@ -17,7 +17,7 @@ npm run dev:mobile
 npm run dev:api
 ```
 
-Open `http://localhost:4200`. The API serves `http://localhost:3000/api/health`; MySQL is optional and not needed for either app or tests. Capacitor is configured only; no native project is included.
+Open `http://localhost:4200`. The API serves `http://localhost:3000/api/health`. Journal API routes are disabled by default and cannot be enabled in production. MySQL is optional unless explicitly enabling backend CRUD or running database suites. Ordinary unit/HTTP tests need no database. Capacitor is configured only; no native project is included.
 
 Quality checks: `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm test`, `npm run e2e --workspace @aurea/mobile`, `npm run test:api:e2e`, and `npm run build`. The production web build includes English and Spanish outputs with app-shell caching. See [development setup](docs/development.md) for offline limitations and storage details. Run `npm run db:validate` separately after copying the environment example; it does not connect to MySQL.
 

@@ -8,7 +8,7 @@ Journals are stored locally in the existing Dexie database `aurea-journal`. The 
 - Creating a journal starts with 📓. Users may keep it, choose a quick suggestion, or select an emoji through the picker. A choice is not required before creation.
 - Editing uses a 500ms debounced, serialized autosave. The screen distinguishes saved, saving, unsaved, and failed states. Invalid drafts are not persisted. The editor warns before leaving unsaved changes and offers explicit discard after a failed/invalid flush.
 - Delete is permanent and requires explicit confirmation. Cancel makes no change.
-- Names are trimmed, single-line, and limited to 1–80 Unicode code points. Duplicate names are allowed. Emoji are stored as Unicode strings, including compound sequences.
+- Names are trimmed, single-line, and limited to 1–80 Unicode code points. Duplicate names are allowed. Emoji are stored as Unicode strings, including compound sequences, with a shared 64-code-point limit.
 - Records are ordered newest-created first; stable ID is the tie-breaker. Editing does not change list order.
 
 ## Offline and storage limitations

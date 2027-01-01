@@ -33,7 +33,8 @@ The root `npm run dev:mobile` command builds the shared domain package before st
 
 - API configuration loads **apps/api/.env** explicitly, both from root scripts and the API directory, in source and compiled execution. Exported process variables take precedence. Tests skip the local environment file.
 - `HOST` defaults to `localhost`; `PORT` to `3000`; `NODE_ENV` to `development`. A blank host, non-integer/out-of-range port, or unsupported environment causes a clear startup error. Supported environments: `development`, `test`, `production`.
-- `DATABASE_URL` is backend-only and optional at API startup. Explicit database commands require a valid `mysql://` URL containing a host and database. Never commit local `.env` files or use production credentials.
+- `ENABLE_JOURNAL_CRUD=false` by default preserves database-free startup. Enabling it requires explicit development/test, a loopback host, and a valid `DATABASE_URL`; production cannot enable it. See [Journal API](journal-api.md) for all contracts and restrictions.
+- `DATABASE_URL` is backend-only and optional when CRUD is disabled. Explicit database commands require a valid `mysql://` URL containing a user, host, and database. `MIGRATION_DATABASE_URL` can supply separate CLI credentials; `SHADOW_DATABASE_URL` is required for development migration creation. Never commit local `.env` files or use production credentials.
 - Frontend public configuration lives in `apps/mobile/src/app/core/config/public-config.ts`, exposed as the typed `PUBLIC_CONFIG` injection token. Its default API base is `/api`. All frontend configuration ends up public; never add secrets there.
 - Angular's development proxy forwards `/api/**` to `http://localhost:3000`. Changing the API port also requires changing `apps/mobile/proxy.conf.json`. This proxy is development-only; no production deployment routing is provided.
 
@@ -77,9 +78,9 @@ npm run cap:config
 
 iOS scaffolding/simulator work is explicitly deferred. It requires full Xcode (not just Command Line Tools), a compatible simulator/runtime, selection via `xcode-select`, and later installation of a matching `@capacitor/ios`, `cap add ios`, `cap sync ios`, and `cap open ios` from `apps/mobile`. Select and verify the prerequisites when native work is authorized; do not treat the current configuration as a simulator-tested app.
 
-## Optional native MySQL setup
+## Native MySQL setup (optional unless enabling backend CRUD)
 
-No Docker, runtime database connection, models, generated client, migrations, or seed data are included. Do not run `prisma migrate` or `db push` for this empty schema. Client/adapter/service integration waits for the first real model.
+No local Docker requirement or seed data is introduced. The Journal model, committed migration, generated Prisma client, and runtime adapter are now implemented. Runtime database access occurs only when Journal CRUD is explicitly enabled. Follow the [Journal API setup](journal-api.md#local-mysql-setup) for scoped runtime/migration users, schema deployment, and security restrictions; never use `db push` or reset an existing database.
 
 For a new local macOS installation, use Homebrew's MySQL 8.4 LTS formula. If another MySQL installation exists, check it first rather than replacing it:
 
@@ -97,17 +98,17 @@ As the local administrator, create a dedicated database and user. Replace the ex
 ```sql
 CREATE DATABASE aurea_development CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 CREATE USER 'aurea_dev'@'127.0.0.1' IDENTIFIED BY 'replace-with-local-password';
-GRANT SELECT ON aurea_development.* TO 'aurea_dev'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE, DELETE ON aurea_development.* TO 'aurea_dev'@'127.0.0.1';
 ```
 
-Only SELECT is needed now. Do not grant global privileges or use the administrator account in `DATABASE_URL`. Future migrations will need a separately considered privileges policy. Set `DATABASE_URL` in `apps/api/.env` to match these credentials; URL-encode special characters in the password.
+The runtime user needs only CRUD privileges. Use separate scoped migration/shadow credentials as documented in the Journal API setup; do not grant global privileges or use the administrator account in `DATABASE_URL`. Set `DATABASE_URL` in `apps/api/.env` to match these credentials; URL-encode special characters in the password.
 
 ```sh
 npm run db:validate
 npm run db:check
 ```
 
-Validation checks Prisma configuration/schema without contacting the database. The connectivity command executes **only `SELECT 1;`** via Prisma against the configured datasource, succeeds only if it connects/executes, and makes no schema changes. Both commands also work from `apps/api`. A missing `DATABASE_URL` gives a configuration error only for these commands. A server that is stopped or bad credentials cause `db:check` to exit nonzero. Verify no domain tables with a manual `SHOW TABLES;` if desired. No database provisioning is automated.
+Validation checks Prisma configuration/schema without contacting the database. The connectivity command executes **only `SELECT 1;`** via Prisma against the CLI-selected datasource, succeeds only if it connects/executes, and makes no schema changes. Both commands also work from `apps/api`. Missing connection configuration fails explicit database commands (and enabled CRUD startup), not disabled API startup. A server that is stopped or bad credentials cause `db:check` to exit nonzero. Apply committed migrations explicitly; no database provisioning or migration runs during API startup.
 
 ## Commands and tests
 
@@ -124,6 +125,12 @@ Validation checks Prisma configuration/schema without contacting the database. T
 | `npm run e2e --workspace @aurea/mobile` | Playwright browser CRUD tests (install Chromium first)          |
 | `npm run db:validate`                   | Prisma config/schema check, no connection                       |
 | `npm run db:check`                      | Explicit, read-only database connectivity check                 |
+| `npm run db:generate`                   | Generate Prisma client without MySQL or local credentials       |
+| `npm run db:migrate:deploy`             | Apply committed migrations explicitly                           |
+| `npm run db:migrate:dev`                | Create/apply local migrations with a dedicated shadow database  |
+| `npm run db:migrate:status`             | Inspect configured migration state                              |
+| `npm run test:api:db`                   | Explicit isolated real-MySQL integration tests                  |
+| `npm run test:api:e2e:db`               | Real-MySQL HTTP and compiled-process restart tests              |
 | `npm run cap:config`                    | Inspect resolved Capacitor configuration                        |
 | `npm run cap:sync`                      | Build web assets and sync installed platforms (none yet)        |
 | `npm run cap:open:ios`                  | Open an iOS project once separately scaffolded                  |
@@ -136,7 +143,7 @@ Nest's framework/platform/testing packages use 12.6.3; config and CLI follow the
 
 `.github/workflows/ci.yml` runs on pull requests and can be started manually from GitHub Actions. It uses the Node version in `.nvmrc`, installs from the root lockfile with `npm ci`, and runs formatting, lint, typechecks, unit tests, API HTTP tests, production builds, Playwright CRUD E2E, and Prisma validation. The workflow installs Playwright Chromium; GitHub's Ubuntu runner supplies Chrome for Karma.
 
-CI uses a placeholder `DATABASE_URL` only for schema validation; it needs no repository secrets, local `.env`, or running MySQL. Database connectivity and native builds are not included. New commits to a pull request cancel its older in-progress CI run. To enforce passing checks before merging, configure a GitHub branch protection rule or ruleset requiring `Quality checks`.
+The quality job uses a placeholder `DATABASE_URL` only for schema validation; it needs no repository secrets, local `.env`, or running MySQL. A separate `Backend MySQL checks` job provisions an ephemeral MySQL 8.4 service and a restricted test account for migrations, integration, HTTP, and restart tests. Native builds are not included. New commits to a pull request cancel its older in-progress CI run. Require both checks through GitHub branch protection/rulesets.
 
 ## Clean-start verification
 
@@ -172,6 +179,6 @@ From a fresh checkout or isolated copy without `node_modules`, build output, or 
 
 ## Boundaries and deferred work
 
-`apps/mobile/src/app/core/` owns application-wide config/persistence. Feature-specific services stay inside their feature. `shared/` is for genuinely reusable presentation code, not a services catch-all. `entries/` and `ai/` remain documented future boundaries. The shared `@aurea/domain` package contains only framework-independent Journal contracts/validation; no backend feature or REST contract is added here.
+`apps/mobile/src/app/core/` owns application-wide config/persistence. Feature-specific services stay inside their feature. `shared/` is for genuinely reusable presentation code, not a services catch-all. `entries/` and `ai/` remain documented future boundaries. The shared `@aurea/domain` package contains framework-independent Journal contracts/validation and REST contract types; it imports no Nest, Angular, Prisma, or Dexie code. `apps/api/src/journals/` owns the backend feature; `src/prisma/` owns the runtime client lifecycle.
 
-The Journal UI uses approved light-theme colors and locally bundled Manrope/Cormorant Garamond fonts, with no dark theme. Deferred: authentication, rich text, onboarding, AI/RAG, synchronization, encryption/backup, a theme selector, analytics, push/native notifications, Prisma Journal models/API, and native projects/simulator verification.
+The Journal UI uses approved light-theme colors and locally bundled Manrope/Cormorant Garamond fonts, with no dark theme. The independent Journal API does not integrate with it. Deferred: authentication/ownership, production Journal API access, frontend HTTP integration, rich text, onboarding, AI/RAG, synchronization, encryption/backup, a theme selector, analytics, push/native notifications, and native projects/simulator verification.

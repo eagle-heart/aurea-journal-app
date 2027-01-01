@@ -10,6 +10,7 @@ export type JournalInput = Pick<Journal, "name" | "emoji">;
 export type JournalChanges = JournalInput & Pick<Journal, "updatedAt">;
 
 export const JOURNAL_NAME_MAX_CODE_POINTS = 80;
+export const JOURNAL_EMOJI_MAX_CODE_POINTS = 64;
 
 export function normalizeJournalName(name: string): string {
   return name.trim();
@@ -27,6 +28,7 @@ export function validateJournalName(name: string): string | undefined {
 
 export function validateJournalEmoji(emoji: string): string | undefined {
   if (!emoji || !emoji.trim()) return "required";
+  if ([...emoji].length > JOURNAL_EMOJI_MAX_CODE_POINTS) return "tooLong";
   if (/[\r\n\p{Cc}]/u.test(emoji)) return "invalid";
   const graphemes = [
     ...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(
