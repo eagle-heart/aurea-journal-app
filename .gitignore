@@ -18,3 +18,7 @@ apps/mobile/ios/App/build/
 DerivedData/
 *.xcuserstate
 xcuserdata/
+
+# Editor-specific skill aliases (canonical skills live in .agents/skills/)
+/apps/api/.claude/skills/
+/apps/api/.windsurf/skills/
